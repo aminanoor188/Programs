@@ -1,0 +1,381 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    unsigned int y = 0;     
+    unsigned int x = 1;     
+    unsigned int total = 0; 
+
+    while (x <= 10) {
+        y = x * x;              
+        cout << y << endl;      
+        total = total + y;      
+        x++;                    
+    }
+
+    cout << "Total is " << total << endl;
+
+    return 0;
+}Gas mileage program :
+#include <iostream>
+using namespace std;
+
+int main() {
+    double miles, gallons;
+    double totalMiles = 0;
+    double totalGallons = 0;
+
+    cout << "Enter miles driven (-1 to quit): ";
+    cin >> miles;
+
+    while (miles != -1) {
+        cout << "Enter gallons used: ";
+        cin >> gallons;
+
+        double mpg = miles / gallons;
+        cout << "MPG this trip: " << mpg << endl;
+
+        totalMiles += miles;
+        totalGallons += gallons;
+
+        cout << "Total MPG: " << (totalMiles / totalGallons) << endl << endl;
+
+        cout << "Enter miles driven (-1 to quit): ";
+        cin >> miles;
+    }
+
+    return 0;
+}
+Credit limit program:
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int accountNumber;
+    double beginningBalance, charges, credits, creditLimit;
+
+    cout << "Enter account number (-1 to quit): ";
+    cin >> accountNumber;
+
+    while (accountNumber != -1) {
+        cout << "Enter beginning balance: ";
+        cin >> beginningBalance;
+
+        cout << "Enter total charges: ";
+        cin >> charges;
+
+        cout << "Enter total credits: ";
+        cin >> credits;
+
+        cout << "Enter credit limit: ";
+        cin >> creditLimit;
+
+        double newBalance = beginningBalance + charges - credits;
+
+        if (newBalance > creditLimit) {
+            cout << "\nAccount Number: " << accountNumber << endl;
+            cout << "Credit Limit: " << creditLimit << endl;
+            cout << "New Balance: " << newBalance << endl;
+            cout << "Credit Limit Exceeded!" << endl;
+        } else {
+            cout << "\nNew Balance: " << newBalance << endl;
+            cout << "Credit limit not exceeded." << endl;
+        }
+
+        cout << "\nEnter account number (-1 to quit): ";
+        cin >> accountNumber;
+    }
+
+    return 0;
+}Exercise 4.2
+
+Four different C++ statements that add 1 to integer variable x:
+
+x = x + 1;
+x += 1;
+x++;
+++x;
+
+ Exercise 4.3
+
+a)
+
+z = x + y++;
+
+b)
+
+if (count > 10)
+    cout << "Count is greater than 10.";
+
+c)
+
+total -= --x;
+
+d)
+
+Two ways:
+
+q = q % divisor;
+
+q %= divisor;
+
+Exercise 4.4
+
+unsigned int sum = 0;
+unsigned int x = 1;
+sum = sum + x;
+cout << "The sum is: " << sum;
+
+Exercise 4.5 
+ Sum of numbers from 1 to 10 using while loop
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    unsigned int sum = 0;
+    unsigned int x = 1;
+
+    while (x <= 10) {
+        sum += x;
+        x++;
+    }
+
+    cout << "The sum is: " << sum << endl;
+    return 0;
+}
+
+Output
+
+The sum is: 55
+
+ Exercise 4.6
+
+Assume all variables start with value 5
+
+a)
+
+product *= x++;
+
+Result:
+
+product = 25
+
+x = 6
+
+b)
+
+quotient /= ++x;
+
+Result:
+
+x = 6
+
+quotient = 5 / 6 = 0 
+
+ Exercise 4.7
+
+a)
+
+unsigned int x;
+cin>>x;
+Exercise 4.11 – Correct the Code Errors
+
+a) Error & Correction
+
+ Problem:
+
+if ke baad extra semicolon (;)
+
+else ka string galat
+
+
+Correct Code:
+
+if (age >= 65)
+    cout << "Age is greater than or equal to 65" << endl;
+else
+    cout << "Age is less than 65" << endl;
+
+
+
+ b) Error & Correction
+
+ Problem:
+
+else; ke baad semicolon nahi hona chahiye
+
+
+Correct Code:
+
+if (age >= 65)
+    cout << "Age is greater than or equal to 65" << endl;
+else
+    cout << "Age is less than 65" << endl;
+
+
+ c) Error & Correction
+
+Problem:
+
+total initialize nahi kiya gaya
+
+
+Correct Code:
+
+unsigned int x = 1;
+unsigned int total = 0;
+
+while (x <= 10)
+{
+    total += x;
+    ++x;
+}
+
+
+d) Error & Correction
+
+Problem:
+
+while loop ke braces { } missing
+
+
+Correct Code:
+
+while (x <= 100)
+{
+    total += x;
+    ++x;
+}
+
+
+ e) Error & Correction
+
+Problem:
+
+Infinite loop
+
+
+Correct Code:
+
+while (y > 0)
+{
+    cout << y << endl;
+    --y;
+}
+
+
+Exercise 4.12 – What Does This Program Do?
+
+
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 1;
+    int sum = 0;
+
+    while (x <= 10)
+    {
+        sum += x;
+        x++;
+    }
+
+    cout << "Sum is: " << sum << endl;
+    return 0;
+}
+
+
+ Exercise 4.9 – Identify Errors & Corrections
+
+a)
+
+Error:
+
+while body ka closing right brace } missing
+
+
+Correction:
+
+while (exponent != 0)
+{
+    power *= base;
+    --exponent;
+}
+
+
+ b)
+
+ Error:
+
+Stream insertion (<<) use kiya input ke liye
+
+
+ Correction:
+
+cin >> exponent;
+
+
+
+c)
+
+ Error:
+
+else ke baad semicolon (;) — logic error
+
+ Correction:
+
+if (x == y)
+    cout << "x is equal to y" << endl;
+else
+    cout << "x is not equal to y" << endl;
+
+
+ Exercise 4.10 
+
+Correct Solution:
+
+while (z >= 0)
+{
+    cout << z << endl;
+    --z;
+}
+
+
+4.9 and 4.10:
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int base, exponent;
+    int power = 1;
+
+    cout << "Enter base as an integer: ";
+    cin >> base;
+
+    cout << "Enter exponent as an integer: ";
+    cin >> exponent;
+
+    while (exponent != 0)
+    {
+        power *= base;
+        --exponent;
+    }
+
+    cout << power << endl;
+
+    Exercise 4.10
+    int z = 5;
+    while (z >= 0)
+    {
+        cout << z << " ";
+        --z;
+    }
+
+    return 0;
+}
